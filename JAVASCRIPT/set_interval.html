@@ -1,0 +1,72 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="stimeout">Start Timeout</button>
+    <button id="etimeout">End Timeout</button>
+    <button id="sinterval">Start Interval</button>
+    <button id="einterval">End Interval</button>
+</body>
+<script>
+    var stimeout = document.getElementById("stimeout");
+    var etimeout = document.getElementById("etimeout");
+    var sinterval = document.getElementById("sinterval");
+    var einterval = document.getElementById("einterval");
+    var idTimeout;
+    var idInterval;
+   
+    stimeout.addEventListener("click", ()=>{
+        idTimeout = setTimeout(()=>{
+            console.log("SetTimeoutc triggered!");
+        }, 2000);
+    });
+
+    etimeout.addEventListener("click", ()=>{
+        clearTimeout(idTimeout);
+        
+    });
+
+    sinterval.addEventListener("click",()=>{
+        let count=0;
+        idInterval = setInterval(()=>{
+            count++;
+            console.log("Interval triggered! Count: " + count);
+        }, 1000);
+    })
+   
+
+</script>
+    
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+</head>
+<body>
+
+    <h1 align="center">Search Results</h1>
+    <button id="stimeout">Start Timeout</button>
+    <input type="text" id="search">
+
+    <script>
+        let count = 0;
+        let idTime = null;
+
+        document.querySelector("#search").addEventListener("click", () => {
+
+            idTime = setTimeout(() => {
+                document.querySelector("h1").innerHTML = `(${count++})`;
+            }, 1000);
+
+        });
+    </script>
+
+</body>
+</html>

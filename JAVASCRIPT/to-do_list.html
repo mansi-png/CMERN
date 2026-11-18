@@ -99,6 +99,9 @@
                     <button class="deleteBtn" onclick="deleteTask(${index})">
                         Delete
                     </button>
+                    <button class="updateBtn" onclick="updateEle(${index})">
+                        Update
+                    </button>
                 </li>
             `;
         });
@@ -116,6 +119,14 @@
             taskInput.value = '';
         }
     });
+
+    function updateEle(index) {
+        const newTask = prompt("Enter the updated task:", tasksList[index]);
+        if (newTask !== null) {
+            tasksList[index] = newTask.trim();
+            addEle();
+        }
+    }
 
     // Delete task
     function deleteTask(index) {
