@@ -1,0 +1,306 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jQuery - Syntax, Selectors and DOM Manipulation</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .art {
+            background-color: orange;
+            color: white;
+            padding: 20px;
+            border: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JQuery</h1>
+
+    <p id="Para1" class="Paras">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde,
+        consectetur.
+    </p>
+
+    <p id="Para2" class="Paras">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde,
+        consectetur.
+    </p>
+
+    <p class="Paras">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde,
+        consectetur.
+    </p>
+
+    <p class="Paras">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde,
+        consectetur.
+    </p>
+
+    <button id="hide">Hide Para1</button>
+    <button id="show">Show Para1</button>
+
+    <hr />
+    <hr />
+
+    <div id="cont" style="background-color: lightblue; padding: 10px;">
+
+        <h1>JQuery</h1>
+
+        <p>
+            The late afternoon sun spilled across the quiet street, turning
+            every window into a sheet of gold. A stray cat lounged on a warm
+            patch of pavement, blinking slowly as if contemplating some
+            private philosophy. Nearby, a delivery truck rumbled past,
+            leaving behind the faint scent of diesel and bakery bread.
+            Nothing remarkable happened, yet the moment felt suspended—an
+            ordinary scene holding a quiet promise that something
+            unexpected might unfold at any second.
+        </p>
+
+    </div>
+
+    <button id="ac">Add Class</button>
+    <button id="rc">Remove Class</button>
+    <button id="tc">Toggle Class</button>
+
+    <hr />
+    <div >
+
+        <h1>JQuery</h1>
+
+        <p>
+            The late afternoon sun spilled across the quiet street, turning
+            every window into a sheet of gold. A stray cat lounged on a warm
+            patch of pavement, blinking slowly as if contemplating some
+            private philosophy. Nearby, a delivery truck rumbled past,
+            leaving behind the faint scent of diesel and bakery bread.
+            Nothing remarkable happened, yet the moment felt suspended—an
+            ordinary scene holding a quiet promise that something
+            unexpected might unfold at any second.
+        </p>
+        </div>
+    <div>
+
+    <button id="fo">Fade Out</button>
+    <button id="fi">Fade In</button>    
+    <button id="ft">Fade Toggle</button>
+    <button id="fto">Fade To</button>
+    </div>
+
+    <script>
+
+        // ==========================================
+        // 1. JQUERY BASIC SYNTAX
+        // ==========================================
+
+        console.log($("h1"));
+
+        //
+
+        // jQuery syntax:
+        // $(selector).action();
+
+        // $ is the jQuery function.
+        // selector selects HTML elements.
+        // action performs an operation on selected elements.
+
+        // Wait until the HTML document is fully loaded.
+
+        // ==========================================
+        // 2. JQUERY SELECTORS
+        // ==========================================
+
+        $(document).ready(() => {
+
+            // ID Selector
+            // Selects an element using its ID.
+
+            $("#Para1").text("<i>jbkcjwecnwefn</i>");
+
+            // Class Selector
+            // Selects all elements having the specified class.
+
+            $("#Para2").html("<i>jbkcjwecnwefn</i>");
+
+            $(".Paras").css("color", "red");
+
+            $(".Paras").css({
+                color: "red",
+                lineHeight: 1.6,
+            });
+
+            // Element Selector
+            // Selects all paragraph elements.
+
+            $("p").css({
+                color: "red",
+                lineHeight: 1.6,
+            });
+
+            // Universal Selector
+            // Selects all HTML elements.
+
+            // $("*").css("margin", "5px");
+
+            // Group Selector
+            // Selects multiple types of elements.
+
+            $("h1,h2");
+
+            // Attribute Selector
+            // Selects elements based on attributes.
+
+            $("[href]");
+
+            // ==========================================
+            // 3. CLICK EVENTS WITH JQUERY
+            // ==========================================
+
+            // click() executes when an element is clicked.
+
+            $("#hide").click(() => {
+                $("#Para1").hide();
+            });
+
+            // Hide Para1.
+
+            $("#show").click(() => {
+                $("#Para1").show();
+            });
+
+            // Show Para1.
+
+            // ==========================================
+            // 4. GET AND SET CONTENT
+            // ==========================================
+
+            // text() gets or sets text content.
+
+            // html() gets or sets HTML content.
+
+            // ==========================================
+            // 5. ADDING ELEMENTS
+            // ==========================================
+
+            // append() adds content at the end.
+
+            $("#cont").append("<p>hellooo.</p>");
+
+            // appendTo() adds selected content to another element.
+
+            $("<p>This paragraph is added using appendTo().</p>")
+                .appendTo("#cont");
+
+            // prepend() adds content at the beginning.
+
+            $("#cont").prepend("<p>Welcome to jQuery!</p>");
+
+            // ==========================================
+            // 6. REMOVING ELEMENTS
+            // ==========================================
+
+            // empty() removes child elements but keeps the parent.
+
+            // $("#cont").empty();
+
+            // remove() removes the selected element itself.
+
+            // $("#cont").remove();
+
+            // ==========================================
+            // 7. CSS MANIPULATION
+            // ==========================================
+
+            // css() gets or sets CSS properties.
+
+            // addClass() adds a CSS class.
+
+            $("#ac").click(() => {
+                $("#cont").addClass("art");
+            });
+
+            // removeClass() removes a CSS class.
+
+            $("#rc").click(() => {
+                $("#cont").removeClass("art");
+            });
+
+            // toggleClass() adds or removes a class.
+
+            $("#tc").click(() => {
+                $("#cont").toggleClass("art");
+            });
+
+            // ==========================================
+            // 8. GETTING AND SETTING INPUT VALUES
+            // ==========================================
+
+            // val() gets or sets input values.
+
+            // ==========================================
+            // 9. TOGGLE
+            // ==========================================
+
+            // toggle() switches between hide and show.
+
+            // ==========================================
+            // 10. FADE EFFECTS
+            // ==========================================
+
+            // fadeOut() gradually hides an element.
+            $("fo").click(() => {
+                $("#eb").fadeOut(1000);
+            });
+
+            // fadeIn() gradually displays an element.
+            $("fi").click(() => {
+                $("#eb").fadeIn(1000);
+            });
+
+            // fadeToggle() switches between fadeIn and fadeOut.
+            $("ft").click(() => {
+                $("#eb").fadeToggle(1000);
+            });
+
+            // fadeTo() changes the opacity of an element.
+            $("fto").click(() => {
+                $("#eb").fadeTo(1000, 0.5);
+            });
+
+            // First argument: duration.
+            // Second argument: opacity (0 to 1).
+
+            // ==========================================
+            // 11. SLIDE EFFECTS
+            // ==========================================
+
+            // slideUp() hides an element with an upward motion.
+
+            // slideDown() displays an element with a downward motion.
+
+            // slideToggle() switches between slideUp and slideDown.
+
+            // ==========================================
+            // 12. DOM TRAVERSING
+            // ==========================================
+
+            // parent() selects the direct parent.
+
+            // children() selects direct child elements.
+
+            // first() selects the first matched element.
+
+            // last() selects the last matched element.
+
+        });
+
+    </script>
+
+</body>
+</html>

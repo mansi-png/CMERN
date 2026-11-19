@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery API Call</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <h2>jQuery AJAX API Example</h2>
+
+    <button onclick="ApiCall()">Call API (GET)</button>
+    <button onclick="PostApiCall()">Post API (POST)</button>
+
+    <script>
+
+        // GET API Call
+        var ApiCall = async () => {
+
+            $.ajax({
+                url: "https://dummyjson.com/products",
+                method: "GET",
+
+                success: (data) => {
+                    console.log("GET API Response:", data);
+                },
+
+                error: (e) => {
+                    console.error("Error fetching data:", e);
+                }
+            });
+
+        };
+
+
+        // POST API Call
+        var PostApiCall = async () => {
+
+            $.ajax({
+                url: "https://dummyjson.com/products/add",
+                method: "POST",
+                contentType: "application/json",
+
+                data: JSON.stringify({
+                    title: "Test Product",
+                    price: 19.99,
+                    description: "This is a test product"
+                }),
+
+                success: (data) => {
+                    console.log("POST API Response:", data);
+                },
+
+                error: (e) => {
+                    console.error("Error posting data:", e);
+                }
+            });
+
+        };
+
+    </script>
+
+</body>
+</html>
